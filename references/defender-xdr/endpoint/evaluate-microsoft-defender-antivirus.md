@@ -1,0 +1,43 @@
+# Evaluate Microsoft Defender Antivirus - Microsoft Defender for Endpoint
+
+> Source: https://learn.microsoft.com/en-us/defender-endpoint/evaluate-microsoft-defender-antivirus  
+> Microsoft doc last updated: unknown
+
+
+Use this guide to determine how well Microsoft Defender Antivirus protects you from viruses, malware, and potentially unwanted applications. It explains the important next-generation protection features of Microsoft Defender Antivirus available for both small and large enterprises, and how they increase malware detection and protection across your network.
+
+## Prerequisites
+
+### Supported operating systems
+
+- Windows
+
+You can choose to configure and evaluate each setting independently, or all at once. We have grouped similar settings based upon typical evaluation scenarios, and include instructions for using PowerShell to enable the settings.
+
+The guide is available:
+
+- [Evaluate Microsoft Defender Antivirus using PowerShell](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-using-powershell).
+
+You can also download a PowerShell script that enables all the settings described in the guide automatically:
+
+- [Download the PowerShell script to automatically configure the settings](https://aka.ms/wdeppscript).
+
+Important
+
+The guide is currently intended for single-machine evaluation of Microsoft Defender Antivirus. Enabling all of the settings in this guide may not be suitable for real-world deployment.
+
+For the latest recommendations for real-world deployment and monitoring of Microsoft Defender Antivirus across a network, see [Deploy Microsoft Defender Antivirus](https://learn.microsoft.com/en-us/defender-endpoint/deploy-manage-report-microsoft-defender-antivirus).
+
+Tip
+
+If you're looking for Antivirus related information for other platforms, see:
+
+> 
+> - [Set preferences for Microsoft Defender for Endpoint on macOS](https://learn.microsoft.com/en-us/defender-endpoint/mac-preferences)
+> - [Microsoft Defender for Endpoint on Mac](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mac)
+> - [macOS Antivirus policy settings for Microsoft Defender Antivirus for Intune](https://learn.microsoft.com/en-us/en-us/intune/intune-service/protect/antivirus-microsoft-defender-settings-macos)
+> - [Set preferences for Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/linux-preferences)
+> - [Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-linux)
+> - [Configure Defender for Endpoint on Android features](https://learn.microsoft.com/en-us/defender-endpoint/android-configure)
+> - [Configure Microsoft Defender for Endpoint on iOS features](https://learn.microsoft.com/en-us/defender-endpoint/ios-configure-features)
+>

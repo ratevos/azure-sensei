@@ -46,7 +46,9 @@ If the question is only about permissions ("what role do I need to…", "which G
 | AKS | `references/aks/` | AKS articles; `az aks` CLI reference |
 | Key Vault | `references/key-vault/` | `az keyvault` CLI reference (conceptual docs: uploaded material when present) |
 | Permissions (all products) | `references/permissions/` | Generated lookups: Entra task → least-privileged role, Entra role IDs, Graph per-API least-privileged scopes and required roles (~2,900 APIs), Graph permission IDs and consent, Azure built-in roles. Workflow in `PERMISSIONS.md` |
-| Intune, Defender XDR, Sentinel | `references/<product>/` if present | Not in Microsoft's public repos; add them with `scripts/fetch_learn.py` (see "Adding documentation") or from user-supplied documentation |
+| Intune | `references/intune/` | `learn/` the whole Intune docs set from Learn: enrollment, device configuration and security, compliance, app management, updates, EPM, Cloud PKI, Remote Help, endpoint analytics. File names keep the Learn folder (`device-security--<page>.md`) |
+| Defender XDR | `references/defender-xdr/` | `xdr/` Defender portal, incidents, alerts, advanced hunting (every table), automated investigation, Defender Experts; `endpoint/` Defender for Endpoint: onboarding, antivirus, ASR, EDR, device control, and the MDE API reference |
+| Sentinel | `references/sentinel/` | `learn/` every Microsoft Sentinel article: connectors, analytics rules, automation, hunting, data lake, SOC optimization, SAP and business apps |
 
 Every folder has an `INDEX.md`. If a product has no folder, or the folder lacks the scenario, use web search restricted to learn.microsoft.com when available and cite those pages. Otherwise, write from general knowledge only with a clear warning at the top that the guide is not grounded in documentation and must be checked.
 
@@ -144,4 +146,4 @@ When the user asks a narrow question (one cmdlet's syntax, what a setting does, 
 
 When the user supplies new documentation (PDFs, saved pages, Markdown), convert it into `references/<product>/` as one Markdown file per article with the same header (`# Title`, `> Source: <Learn URL>`, `> Microsoft doc last updated: <date>`), then regenerate that folder's `INDEX.md`. `scripts/build_refs.py` and then `scripts/build_permissions.py` rebuild everything from Microsoft's public GitHub repos; `scripts/fetch_sources.sh` clones those repos first.
 
-For Learn docsets with no public repo (Purview DLP today; Intune, Defender XDR or Sentinel if the user wants them), add a line to `scripts/learn_pages.txt` (a docset's `toc.json` plus a page-name regex, or a single page URL) and run `scripts/fetch_learn.py <skill>/references` **after** `build_refs.py`. It asks Learn for each page's Markdown source, writes files with the standard header and merges them into the product's `INDEX.md`.
+For Learn docsets with no public repo (Purview DLP, Intune, Defender XDR, Defender for Endpoint and Sentinel today), add a line to `scripts/learn_pages.txt` (a docset's `toc.json` plus a page-name regex, or a single page URL) and run `scripts/fetch_learn.py <skill>/references` **after** `build_refs.py`. It asks Learn for each page's Markdown source, writes files with the standard header and merges them into the product's `INDEX.md`.
