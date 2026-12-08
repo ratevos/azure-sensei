@@ -16,7 +16,7 @@ The files in `references/` are derived from Microsoft documentation published in
 | [MicrosoftDocs/microsoft-365-docs](https://github.com/MicrosoftDocs/microsoft-365-docs) | Microsoft 365 admin center | CC BY 4.0 | MIT |
 | [microsoftgraph/microsoft-graph-docs-contrib](https://github.com/microsoftgraph/microsoft-graph-docs-contrib) | Microsoft Graph API and permissions | CC BY 4.0 | MIT |
 
-The files in `references/purview/dlp/` and `references/purview/device-onboarding/` have no public source repository. They were fetched from the Markdown source that learn.microsoft.com serves for each page (`scripts/fetch_learn.py`) and modified the same way. Use of that content is governed by the [Microsoft Learn terms of use](https://learn.microsoft.com/en-us/legal/termsofuse); each file links its source page.
+The files in `references/purview/dlp/`, `references/purview/device-onboarding/`, `references/intune/learn/`, `references/defender-xdr/xdr/`, `references/defender-xdr/endpoint/` and `references/sentinel/learn/` have no public source repository. They were fetched from the Markdown source that learn.microsoft.com serves for each page (`scripts/fetch_learn.py`) and modified the same way. Use of that content is governed by the [Microsoft Learn terms of use](https://learn.microsoft.com/en-us/legal/termsofuse); each file links its source page.
 
 Full license texts: `licenses/CC-BY-4.0.txt`, `licenses/MIT-entra-docs.txt`, `licenses/MIT-code-samples.txt`.
 
