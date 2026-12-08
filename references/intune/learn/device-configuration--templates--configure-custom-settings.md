@@ -1,0 +1,64 @@
+# Use custom device settings in Microsoft Intune - Microsoft Intune
+
+> Source: https://learn.microsoft.com/en-us/intune/device-configuration/templates/configure-custom-settings  
+> Microsoft doc last updated: 2026-02-05
+
+
+Microsoft Intune includes many built-in settings to control different features on a device. If there are device settings and features that aren't built in to Intune, then you can create custom profiles. Custom profiles are created similar to built-in profiles.
+
+This feature applies to:
+
+- Android device administrator
+- iOS/iPadOS
+- macOS
+- Windows
+
+Important
+
+Android device administrator (DA) management is deprecated. It's no longer available for devices with access to Google Mobile Services (GMS). If you currently use DA management, we recommend switching to another Android management option.
+
+Support and help documentation remain available for some Android 15 and earlier devices without GMS. For more information, see [Ending support for Android device administrator on GMS devices](https://techcommunity.microsoft.com/t5/intune-customer-success/microsoft-intune-ending-support-for-android-device-administrator/ba-p/3915443).
+
+Custom settings are configured differently for each platform. For example, to control features on Android and Windows devices, you enter Open Mobile Alliance Uniform Resource Identifier (OMA-URI) values. For Apple devices, you import a file you created with the [Apple Configurator](https://itunes.apple.com/us/app/apple-configurator-2/id1037126344?mt=12) or [Apple Profile Manager](https://support.apple.com/profile-manager).
+
+For an overview of device configuration profiles, go to [What are Microsoft Intune device profiles?](https://learn.microsoft.com/en-us/intune/device-configuration/overview).
+
+This article shows you how to create a custom device configuration profile in Intune. You can also see all the available settings for the different platforms.
+
+## Create the profile
+
+1. Sign in to the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431).
+2. Select **Devices** &gt; **Manage devices** &gt; **Configuration** &gt; **Create** &gt; **New policy**.
+3. Enter the following properties:
+
+    - **Platform**: Choose the platform of your devices. Your options:
+
+        - **Android device administrator**
+        - **iOS/iPadOS**
+        - **macOS**
+        - **Windows 10 and later**
+    - **Profile type**: Select **Custom**. Or, select **Templates** &gt; **Custom**.
+4. Select **Create**.
+5. In **Basics**, enter the following properties:
+
+    - **Name**: Enter a descriptive name for the policy. Name your policies so you can easily identify them later. For example, a good policy name is **Windows: AllowVPNOverCellular custom OMA-URI**.
+    - **Description**: Enter a description for the policy. This setting is optional, but recommended.
+6. Select **Next**.
+7. In **Configuration settings**, depending on the platform you chose, the settings you can configure are different. Choose your platform for detailed settings:
+
+    - [Android device administrator](https://learn.microsoft.com/en-us/intune/device-configuration/templates/configure-custom-settings-android)
+    - [iOS/iPadOS or macOS](https://learn.microsoft.com/en-us/intune/device-configuration/templates/configure-custom-settings-apple)
+    - [Windows](https://learn.microsoft.com/en-us/intune/device-configuration/templates/configure-custom-settings-windows)
+    - [Windows Holographic for Business](https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-custom-settings-windows-holographic)
+8. Select **Next**.
+9. In **Scope tags** (optional), assign a tag to filter the profile to specific IT groups, such as `US-NC IT Team` or `JohnGlenn_ITDepartment`. For more information about scope tags, go to [Use RBAC and scope tags for distributed IT](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/scope-tags).
+
+    Select **Next**.
+10. In **Assignments**, select the users or groups that will receive your profile. For more information on assigning profiles, go to [Assign user and device profiles](https://learn.microsoft.com/en-us/intune/device-configuration/assign-device-profile).
+
+    Select **Next**.
+11. In **Review + create**, review your settings. When you select **Create**, your changes are saved, and the profile is assigned. The policy is also shown in the profiles list.
+
+## Example
+
+In the following example, the **Connectivity/AllowVPNOverCellular** setting is enabled. This setting allows a Windows client device to open a VPN connection when on a cellular network.

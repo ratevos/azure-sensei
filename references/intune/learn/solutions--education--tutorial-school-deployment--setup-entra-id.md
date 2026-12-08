@@ -1,0 +1,246 @@
+# Set up Microsoft Entra ID - Microsoft Intune
+
+> Source: https://learn.microsoft.com/en-us/intune/solutions/education/tutorial-school-deployment/setup-entra-id  
+> Microsoft doc last updated: 2026-11-19
+
+
+The Microsoft platform for education simplifies the management of Windows devices with Intune and Microsoft 365 Education. The first step is to configure the identity infrastructure to manage user access and permissions for your school.
+
+Microsoft Entra ID, which is included with the Microsoft 365 Education subscription, provides authentication and authorization to any Microsoft cloud services.
+
+You define identity objects in Microsoft Entra ID for human identities, like students and teachers, as well as non-human identities, like devices, services, and applications. By using Microsoft 365 licenses, users can consume services and access resources within the tenant. By using Microsoft 365 Education, you can manage identities for your teachers and students, assign licenses to devices and users, and create groups for the classrooms.
+
+## Create a Microsoft 365 tenant
+
+If you don't already have a Microsoft 365 tenant, create one.
+
+For more information, see [Create your Office 365 tenant](https://learn.microsoft.com/en-us/en-us/microsoft-365/education/deploy/create-your-office-365-tenant).
+
+### Explore the Microsoft 365 admin center
+
+The **Microsoft 365 admin center** is the hub for all administrative consoles for the Microsoft 365 cloud. To access the [Microsoft 365 admin center](https://admin.microsoft.com), sign in by using the same account when you created the Microsoft 365 tenant.
+
+From the Microsoft 365 admin center, you can access different administrative dashboards: Microsoft Entra ID, Microsoft Intune, Intune for Education, and others:
+
+
+
+For more information, see [Overview of the Microsoft 365 admin center](https://learn.microsoft.com/en-us/en-us/microsoft-365/admin/admin-overview/admin-center-overview).
+
+Note
+
+Setting up your school's basic cloud infrastructure doesn't require you to complete the rest of the Microsoft 365 setup. For this reason, this article skips directly to adding students and teachers as users in the Microsoft 365 tenant.
+
+### Set up your domain
+
+You can configure a custom domain so that you can create users and groups with an organization-specific email. For more information, see:
+
+- [Add a domain to Microsoft 365](https://learn.microsoft.com/en-us/en-us/microsoft-365/admin/setup/add-domain)
+- Set your default domain name under **Settings** &gt; **Domain names** &gt; **custom domain**
+
+## Add users, create groups, and assign licenses
+
+With the Microsoft 365 tenant in place, add users, create groups, and assign licenses. All students and teachers need a user account before they can sign in and access the different Microsoft 365 services. You can meet this requirement by using School Data Sync (SDS), synchronizing an on-premises Active Directory, manually, or both.
+
+Note
+
+Synchronizing your Student Information System (SIS) with School Data Sync is the preferred way to create students and teachers as users in a Microsoft 365 Education tenant. If you want to integrate an on-premises directory and synchronize accounts to the cloud, skip to Microsoft Entra Connect Sync.
+
+### School Data Sync
+
+ Provision users and groups by using your SIS data
+
+School Data Sync (SDS) imports and synchronizes SIS data to create classes in Microsoft 365, such as Microsoft 365 groups and class teams in Microsoft Teams. Use SDS to create new, cloud-only, identities or to evolve existing identities. Users evolve into *students* or *teachers* and are associated with a *grade*, *school*, and other education-specific attributes.
+
+For more information, see [Overview of School Data Sync](https://learn.microsoft.com/en-us/en-us/schooldatasync/overview-of-school-data-sync).
+
+Tip
+
+To learn more and practice with School Data Sync, follow the [Microsoft School Data Sync demo](https://learn.microsoft.com/en-us/en-us/SchoolDataSync/), which provides detailed steps to access, configure, and deploy School Data Sync in your Microsoft 365 Education tenant.
+
+Note
+
+You can perform a test deployment by cloning or downloading sample SDS CSV school data from the [O365-EDU-Tools GitHub site](https://github.com/OfficeDev/O365-EDU-Tools).
+
+Typically, deploy test SDS data, such as users and groups, in a separate test tenant, not your school production environment.
+
+### Microsoft Entra Connect Sync
+
+ Configure sync between Active Directory and Microsoft Entra ID
+
+To integrate an on-premises directory with Microsoft Entra ID, use **Microsoft Entra Connect** to synchronize users, groups, and other objects. Microsoft Entra Connect lets you configure the authentication method appropriate for your school, including:
+
+- [Password hash synchronization](https://learn.microsoft.com/en-us/en-us/azure/active-directory/hybrid/whatis-phs)
+- [Pass-through authentication](https://learn.microsoft.com/en-us/en-us/azure/active-directory/hybrid/how-to-connect-pta)
+- [Federated authentication](https://learn.microsoft.com/en-us/en-us/azure/active-directory/hybrid/how-to-connect-fed-whatis)
+
+For more information, see [Set up directory synchronization for Microsoft 365](https://learn.microsoft.com/en-us/en-us/office365/enterprise/set-up-directory-synchronization).
+
+### Create users manually
+
+ Create users one by one
+
+In addition to the preceding methods, you can manually add users and groups, and assign licenses through the Microsoft 365 admin center.
+
+You can add users manually in two ways: individually or in bulk:
+
+- To add students and teachers as users in Microsoft 365 Education *individually*:
+
+    - Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
+    - Select **Microsoft Entra ID** &gt; **Users** &gt; **All users** &gt; **New user** &gt; **Create new user**.
+
+    For more information, see [Add users and assign licenses at the same time](https://learn.microsoft.com/en-us/en-us/microsoft-365/admin/add-users/add-users).
+- To add *multiple* users to Microsoft 365 Education:
+
+    - Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
+    - Select **Microsoft Entra ID** &gt; **Users** &gt; **All users** &gt; **Bulk operations** &gt; **Bulk create**.
+
+For more information, see [Add several users at the same time to Microsoft 365](https://learn.microsoft.com/en-us/en-us/microsoft-365/enterprise/add-several-users-at-the-same-time).
+
+### Create groups
+
+ Organize your users and devices
+
+Creating groups is important to simplify multiple tasks, like assigning licenses, delegating administration, deploying settings, applications, or distributing assignments to students. To create groups:
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
+2. Select **Microsoft Entra ID** &gt; **Groups** &gt; **All groups** &gt; **New group**.
+3. On the **New group** page, select **Group type** &gt; **Security**.
+4. Provide a group name and add members, as needed.
+5. Select **Next**.
+
+For more information, see [Create a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/en-us/microsoft-365/admin/create-groups/create-groups).
+
+### Assign licenses
+
+ Assign licenses to users
+
+Assign licenses through group-based licensing. By using this method, Microsoft Entra ID ensures that all members of the group receive licenses. New members who join the group get the appropriate licenses. When members leave, their licenses are removed.
+
+To assign a license to a group:
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
+2. Select **Microsoft Entra ID** &gt; **Show More** &gt; **Billing** &gt; **Licenses**.
+3. Select the products for which you want to assign licenses, and then select **Assign**.
+4. Add the groups to which you want to assign the licenses.
+
+    
+
+For more information, see [Group-based licensing using Microsoft Entra admin center](https://learn.microsoft.com/en-us/en-us/azure/active-directory/enterprise-users/licensing-groups-assign).
+
+## Configure school branding
+
+ Customize your tenant branding
+
+When you configure your school branding, you create a more familiar Windows Autopilot experience for students and teachers. With a custom school branding, you can set a custom logo and a welcome message that appears during the Windows out-of-box experience (OOBE).
+
+To configure your school's branding:
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
+2. Select **Microsoft Entra ID** &gt; **Show More** &gt; **User experiences** &gt; **Company branding**.
+3. Specify brand settings like background image, logo, username hint, and sign-in page text.
+
+    
+4. To adjust the school tenant name that appears during OOBE, select **Microsoft Entra ID** &gt; **Overview** &gt; **Properties**.
+5. In the **Name** field, enter the school district or organization's name, and select **Save**.
+
+    
+
+For more information, see [Add branding to your directory](https://learn.microsoft.com/en-us/en-us/azure/active-directory/fundamentals/customize-branding).
+
+## Configure device settings
+
+In this section, you configure Microsoft Entra device settings.
+
+### Enable Microsoft Entra join
+
+ Enable Microsoft Entra join and device limits
+
+To allow Microsoft Entra join:
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
+2. Select **Microsoft Entra ID** &gt; **Devices** &gt; **Device Settings**.
+3. Under **Users may join devices to Microsoft Entra ID**, select **All**.
+
+    Note
+
+    If you require that only specific users can join devices to Microsoft Entra ID, select **Selected**. If you use provisioning packages, ensure that the user account that creates provisioning packages is included in the list of users.
+4. Review the **Maximum number of devices per user** value on this page, which Education customers commonly set to **Unlimited**.
+5. Select **Save**.
+
+    
+
+Note
+
+To create a bulk enrollment token, used by a provisioning package to perform Entra join, you must use an account with a supported Microsoft Entra role assignment. The account must not be scoped to an administrative unit in Microsoft Entra ID. The supported roles are:
+
+- Cloud Device Administrator
+- Intune Administrator
+- Password Administrator
+
+For more information, see [Add and manage users for Microsoft Intune](https://learn.microsoft.com/en-us/intune/fundamentals/tenant-administration/add-users).
+
+### Enable storage of local administrator passwords (optional)
+
+ Enable Microsoft Entra to store local administrator passwords
+
+Microsoft Entra can store the local administrator passwords for devices. Devices must be configured through Intune to store the password in Entra. This approach allows Entra to accept the password from devices.
+
+To allow Entra to store the local administrator password:
+
+| Page | Configuration group | Setting | Value |
+| --- | --- | --- | --- |
+| [All devices\Device settings](https://entra.microsoft.com/#view/Microsoft_AAD_Devices/DevicesMenuBlade/%7E/DeviceSettings/menuId/Devices) | Local administrator settings | Enable Microsoft Entra Local Administrator Password Solution (LAPS) (Preview) | Yes |
+| [All devices\Device settings](https://entra.microsoft.com/#view/Microsoft_AAD_Devices/DevicesMenuBlade/%7E/DeviceSettings/menuId/Devices) | Other settings | Restrict users from recovering the BitLocker key(s) for their owned devices | No |
+
+For more information, see [Windows Local Administrator Password Solution in Microsoft Entra ID](https://learn.microsoft.com/en-us/en-us/entra/identity/devices/howto-manage-local-admin-passwords).
+
+### Configure Enterprise State Roaming (optional)
+
+ Disable Enterprise State Roaming
+
+| Page | Configuration group | Setting | Value |
+| --- | --- | --- | --- |
+| [All devices\Enterprise State Roaming](https://entra.microsoft.com/#view/Microsoft_AAD_Devices/DevicesMenuBlade/%7E/RoamingSettings/menuId/Devices) | Users can sync settings and app data across devices | Users can sync settings and app data across devices | None |
+
+For more information, see [Migrate Enterprise State Roaming from Microsoft Entra ID](https://learn.microsoft.com/en-us/en-us/entra/identity/devices/enterprise-state-roaming-enable).
+
+## Restrict access to administrative actions (optional)
+
+ Configure your tenant to reduce user access
+
+Microsoft Entra has several controls that you can use to limit administrative functionality for users who don't have an administrative role in Microsoft Entra.
+
+This table contains commonly configured settings.
+
+| Page | Configuration group | Setting | Value |
+| --- | --- | --- | --- |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | Default user role permissions | Users can register applications | No |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | Default user role permissions | Restrict nonadmin users from creating tenants | Yes |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | Default user role permissions | Users can create security groups | No |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | Guest user access | Guest user access restrictions | Guest user access is restricted to properties and memberships of their own directory objects (most restrictive) |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | Administration portal | Restrict access to Microsoft Entra ID administration portal | Yes |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | LinkedIn account connections | Allow users to connect their work or school account with LinkedIn | No |
+| [User settings](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/UserSettings/menuId/UserSettings) | Show keep user signed in | Show keep user signed in | Yes |
+
+You can apply additional controls to manage access to your directory with these articles:
+
+- [Restrict member users' default permissions](https://learn.microsoft.com/en-us/en-us/entra/fundamentals/users-default-permissions#restrict-member-users-default-permissions)
+- [Managing Directory Access](https://learn.microsoft.com/en-us/en-us/schooldatasync/sds-and-managing-directory-access)
+- [Blocking PowerShell for EDU Tenants](https://learn.microsoft.com/en-us/en-us/schooldatasync/blocking-powershell-for-edu)
+
+## Restrict access to groups (optional)
+
+ Configure your tenant to reduce group management capabilities
+
+Microsoft Entra has several controls that allow you to limit group functionality for users.
+
+This table contains a list of commonly configured settings.
+
+| Page | Configuration group | Setting | Value |
+| --- | --- | --- | --- |
+| [Group settings](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/%7E/General/menuId/General) | General\Self Service Group Management | Owners can manage group membership requests in My Groups | Yes |
+| [Group settings](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/%7E/General/menuId/General) | General\Self Service Group Management | Restrict user ability to access groups features in My Groups | Yes |
+| [Group settings](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/%7E/General/menuId/General) | General\Security Groups | Users can create security groups in Azure portals, API, or PowerShell | No |
+| [Group settings](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/%7E/General/menuId/General) | General\Microsoft 365 Groups | Users can create Microsoft 365 groups in Azure portals, API, or PowerShell | No |
+
+For more information, see [Learn about groups and access rights in Microsoft Entra ID](https://learn.microsoft.com/en-us/en-us/entra/fundamentals/concept-learn-about-groups).

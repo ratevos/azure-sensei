@@ -1,0 +1,112 @@
+# Hunting graph in Microsoft Defender advanced hunting - Microsoft Defender XDR
+
+> Source: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-graph  
+> Microsoft doc last updated: unknown
+
+
+The **hunting graph** provides visualization capabilities in [advanced hunting](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview) by rendering threat scenarios as interactive graphs. Security operations center (SOC) analysts, threat hunters, and security researchers can use this feature to conduct threat hunting and incident response more intuitively, improving their efficiency in assessing possible security issues.
+
+Analysts often rely on [Kusto Query Language](https://learn.microsoft.com/en-us/en-us/azure/kusto/query/) (KQL) queries to uncover relationships between entities. This approach can be both time-consuming and prone to oversights. The hunting graph makes exploration of security data simpler and faster by visualizing these relationships. You can trace paths and possible choke points, as well as surface insights and take various actions based on the results that tabular queries might miss.
+
+## Get access
+
+To use hunting graph, advanced hunting, or other [Microsoft Defender](https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender) capabilities, you need an appropriate role in Microsoft Entra ID. [Read about required roles and permissions for advanced hunting](https://learn.microsoft.com/en-us/defender-xdr/custom-roles).
+
+You must also have the following access or permissions:
+
+- Microsoft Sentinel data lake - customers who have onboarded to Sentinel data lake, before September 23rd, 2026 are eligible to access this capability.
+- At least [read-only](https://learn.microsoft.com/en-us/en-us/security-exposure-management/prerequisites) access in Microsoft Security Exposure Management
+
+## Where to find the hunting graph
+
+You can find the **hunting graph** page by going to the left navigation bar in the Microsoft Defender portal and selecting **Investigation & response** &gt; **Hunting** &gt; **Advanced hunting**.
+
+In the advanced hunting page, select the hunting graph icon  at the top of the page or select the **Create new** icon  and choose **Hunting graph**.
+
+
+
+A new hunting graph page appears as a tab labeled **New graph** in the advanced hunting page.
+
+## Hunting graph features
+
+The interactive graphs that the hunting graph generates use **nodes** and **edges** to show entities in your environment, such as a device, user account, or IP address, and their relationships or connection properties. [Learn more about graphs and visualizations in Microsoft Defender](https://learn.microsoft.com/en-us/defender-xdr/understand-graph-icons).
+
+The lower right corner of the graph has control buttons that let you **Zoom in** and **Zoom out**, and view the graph's **Layers**.
+
+
+
+## Get started with hunting graph
+
+### Use predefined scenarios in the hunting graph
+
+The hunting graph lets you search with predefined scenarios. These scenarios are prebuilt advanced hunting queries that help you answer specific and common questions for specific use cases.
+
+To start hunting with a predefined scenario, on a new hunting graph page, select **Search with Predefined scenarios**. A side panel appears where you can then perform the following steps:
+
+1. Select a scenario and enter the required inputs
+2. Apply filters on the graph
+3. Render the graph
+
+
+
+#### Step 1: Select a scenario and enter scenario inputs
+
+The following table describes the predefined scenarios in the hunting graph, their respective required scenario inputs (if applicable), and the techniques they're associated with based on the [MITRE ATT&CK framework](https://attack.mitre.org/).
+
+| **Scenario** | **Description** | **Inputs** | **MITRE Technique** |
+| --- | --- | --- | --- |
+| **Attack paths to critical asset** | View the potential routes through various nodes leading towards a target.Use this scenario to examine potential lateral movement that could reach a critical asset through your network. | Target critical asset | Lateral movement, Exploratory |
+| **Entity relationship map** | Find the direct connections of a given entity and analyze its relationships. | Source entity**Note:** You can use any entity as the seeding node for the graph. The graph indicates incoming and outgoing connections. | Exploratory |
+| **Paths between two entities** | Provide two entities (nodes) to view the paths between them.Use this scenario if you want to discover if there’s a path leading from one entity to another. | - Start data source<br>- Target data source | Lateral movement, Exploratory |
+| **Access to key vaults** | Provide a specific key vault to view paths from various entities (devices, virtual machines, containers, servers, and others) that have direct or indirect access to it.Use this scenario in case of a breach, maintenance work, or assessment of the impact of entities that might have access to a sensitive asset like a key vault. | Target key vault | Lateral movement, Collection |
+| **Users with access to sensitive data** | Provide any sensitive data storage of interest to view users that have access to it.Use this scenario if you want to know which entities have access to sensitive data, especially in cases when an incident indicates unusual access to confidential files. | Target storage account | Lateral movement, Exploratory, Collection |
+| **Critical identities with storage access** | This scenario identifies critical users with access to storage resources containing sensitive data.Use this scenario to prevent, assess, and monitor unauthorized access, exposure risk, and breach impact based on the privileged users. | (None) | Lateral movement, Collection |
+| **Potential data exfiltration by device** | Provide a device ID to view paths to storage accounts it has access to; for instance, to check what storage accounts a certain device can access in a bring your own device (BYOD) environment.Use this scenario when investigating suspicious or unauthorized data transfer from corporate devices and to external sources. | Source device | Exploratory, Collection |
+| **Attack paths to critical Kubernetes clusters** | Provide a Kubernetes cluster with high criticality to view users, virtual machines, and containers that have access to it.Use this scenario to assess, analyze and prioritize handling of attack paths leading to highly critical Kubernetes cluster. | Target Kubernetes cluster | Privilege escalation, Lateral movement |
+| **Access to Azure DevOps repositories** | Provide an Azure DevOps (ADO) repository name to view users that have read and/or write access to said repository.Use this scenario to identify entities with access to ADO repositories, which often contain sensitive assets and therefore valuable targets for threat actors. This scenario gives you visibility and lets you plan your response in case of a breach. | Target ADO repository | Collection |
+| **Choke points to SQL data stores** | This scenario identifies the nodes that appear in the highest number of paths leading to SQL data stores. The scenario discovers paths in the graph where users have roles or permissions to access the SQL data stores.Use this scenario to gain visibility to stores that might contain sensitive information, assess the impact in case of a breach, and prepare your mitigation and response. | (None) | Lateral movement, Collection |
+| **OAuth applications with privileged access** | Microsoft Entra synced hybrid accounts owning OAuth applications which might authenticate as a privileged service principal.Use this scenario to uncover potential risk posing accounts if compromised. | (None) | Privilege escalation, Lateral movement |
+| **Paths to sensitive identities** | Non-privileged users paths to sensitive identities based on Active Directory permissions (DACL).This scenario uncovers extremely stealth escalation paths not requiring device abuse. | (None) | Privilege escalation, Lateral movement |
+| **Service accounts with RDP to critical devices** | On-premises service accounts might hold unnecessary permissions, allowing connection via Remote Desktop Protocol (RDP) to critical devices. | (None) | Lateral movement |
+| **Kerberoast paths to critical assets** | Kerberoast-vulnerable accounts can be exposed to hidden escalation routes for attackers.Use this scenario to discover accounts with potential attack paths leading to sensitive assets, mostly on-premises but also in the cloud. | (None) | Privilege escalation, Credential access |
+| **Least privilege access** | Microsoft Entra synced user accounts with privileged permissions to cloud resources.Use this scenario to discover introduced vertical movement paths from on-premises to cloud. | (None) | Lateral movement, Collection |
+| **External users with cloud resource access** | Guest Microsoft Entra accounts defined with privileged permissions to cloud resources.Use this scenario to uncover risk for a high-impact breach originating outside the tenant. | (None) | Lateral movement, Collection |
+| **Paths to domain compromise (DCSync)** | Non-privileged users with multi-step paths leading to high privileges over the domain, representing hidden and dangerous routes to full domain takeover. | (None) | Lateral movement, Privilege escalation, Credential access |
+| **Paths to domain admins** | Paths leading from non-privileged users to the Domain Admins security group.Use this scenario to discover paths allowing an attacker to achieve full domain takeover. | (None) | Privilege escalation, Lateral movement |
+| **Exposed users with RDP to critical assets** | Non-privileged users exposed on multiple devices with multi-step paths leading to compromise of critical assets (devices and users).Multiple exposure increases attacker likelihood and abuse potential. | (None) | Privilege escalation, Lateral movement, Credential access |
+| **AS-REP roast paths to critical assets** | AS-REP-vulnerable account paths leading to on-premises sensitive assets.Use this scenario to reveal stealth routes through these accounts. | (None) | Privilege escalation, Credential access |
+
+Filter the scenarios according to the MITRE technique they're associated with by selecting their corresponding buttons:
+
+
+
+For scenarios that require inputs, type or search for the required inputs in the search boxes provided, then select them:
+
+
+
+#### Step 2: Apply filters
+
+You can add relevant filters to make the map view of your selected scenario more precise. For example, if you want to **Show only the shortest paths**, select this option.
+
+
+
+##### Advanced filters
+
+By default, the predefined scenarios automatically apply certain filters, which you can view in the **Advanced Filters** section of the side panel. You can remove these filters or add new ones to further refine the graph you want to generate.
+
+To remove filters, select the **Remove filter** icon  beside each filter or select **Clear all** to remove them all at once.
+
+To add a filter, select **Add filter** then select any of the supported node or edge filters. The following table lists these supported operators and filters. Depending on your chosen scenario, some of these filters might not be available as options.
+
+| **Filter type** | **Operator** | **Filters** |
+| --- | --- | --- |
+| **Source Node** | equals | - Is critical<br>- Is vulnerable<br>- Is exposed to the internet |
+| **Target Node** | equals | - Has sensitive data<br>- Has risk score<br>- Is vulnerable |
+| **Edge Type** | equals | - has permissions to<br>- routes traffic to<br>- affecting<br>- member of<br>- defines<br>- can impersonate as<br>- contains<br>- can authenticate as<br>- runs on<br>- has role on<br>- is running<br>- used to create<br>- maintains<br>- frequently logged in by<br>- has credentials of<br>- defined in<br>- can authenticate to<br>- pushes<br>- provisions |
+| **Edge direction** | equals | - Incoming<br>- Outgoing<br>- Both |
+
+
+
+#### Step 3: Render the graph
+
+After selecting a scenario and applying the necessary filters, select **Run scenario** to render the graph. Once the graph is rendered, you can then explore it further by selecting nodes and edges to view more information about entities and relationships, or expand or focus on certain entities.

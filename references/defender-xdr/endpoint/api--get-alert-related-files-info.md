@@ -1,0 +1,90 @@
+# Get alert related files information - Microsoft Defender for Endpoint
+
+> Source: https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-related-files-info  
+> Microsoft doc last updated: unknown
+
+
+## API description
+
+Retrieves all files related to a specific alert.
+
+## Limitations
+
+- You can query on alerts last updated according to your configured retention period.
+- Rate limitations for this API are 100 calls per minute and 1500 calls per hour.
+
+## Permissions
+
+When obtaining a token using user credentials:
+
+- The user needs to have at least the following role permission: 'View Data' (See [Create and manage roles](https://learn.microsoft.com/en-us/defender-endpoint/user-roles) for more information)
+- The user needs to have access to the device associated with the alert, based on device group settings (See [Create and manage device groups](https://learn.microsoft.com/en-us/defender-endpoint/machine-groups) for more information)
+
+One of the following permissions is required to call this API. To learn more, including how to choose permissions, see [Use Microsoft Defender for Endpoint APIs](https://learn.microsoft.com/en-us/defender-endpoint/api/apis-intro)
+
+| Permission type | Permission | Permission display name |
+| --- | --- | --- |
+| Application | File.Read.All | 'Read file profiles' |
+| Delegated (work or school account) | File.Read.All | 'Read file profiles' |
+
+## HTTP request
+
+```http
+GET /api/alerts/{id}/files
+```
+
+## Request headers
+
+| Name | Type | Description |
+| --- | --- | --- |
+| Authorization | String | Bearer {token}. **Required**. |
+
+## Request body
+
+Empty
+
+## Response
+
+If successful and alert and files exist - 200 OK. If alert not found - 404 Not Found.
+
+## Example
+
+### Request example
+
+Here's an example of the request.
+
+```http
+GET https://api.security.microsoft.com/api/alerts/636688558380765161_2136280442/files
+```
+
+### Response example
+
+Here is an example of the response.
+
+```json
+{
+    "@odata.context": "https://api.security.microsoft.com/api/$metadata#Files",
+    "value": [
+        {
+            "sha1": "f2a00fd2f2de1be0214b8529f1e9f67096c1aa70",
+            "sha256": "dcd71ef5fff4362a9f64cf3f96f14f2b11d6f428f3badbedcb9ff3361e7079aa",
+            "md5": "8d5b7cc9a832e21d22503057e1fec8e9",
+            "globalPrevalence": 29,
+            "globalFirstObserved": "2019-03-23T23:54:06.0135204Z",
+            "globalLastObserved": "2019-04-23T00:43:20.0489831Z",
+            "size": 113984,
+            "fileType": null,
+            "isPeFile": true,
+            "filePublisher": "Microsoft Corporation",
+            "fileProductName": "Microsoft&copy; Windows&copy; Operating System",
+            "signer": "Microsoft Corporation",
+            "issuer": "Microsoft Code Signing PCA",
+            "signerHash": "9dc17888b5cfad98b3cb35c1994e96227f061675",
+            "isValidCertificate": true,
+            "determinationType": "Unknown",
+            "determinationValue": null
+        }
+        ...
+    ]
+}
+```

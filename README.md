@@ -10,7 +10,7 @@ An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) for Claude 
 
 Admins lose hours to the same problems: portal menus that moved, retired PowerShell modules, cmdlet parameters that don't exist, and permissions spread across half a dozen separate systems. General-purpose AI answers often sound right and are subtly out of date.
 
-This skill bundles about **4,000 official Microsoft documents** (converted from Microsoft's public docs repositories) and instructs Claude to:
+This skill bundles about **6,100 official Microsoft documents** (converted from Microsoft's public docs repositories and, where no public repo exists, from Microsoft Learn) and instructs Claude to:
 
 - **Answer from the docs, not from memory.** Every guide cites the Microsoft Learn pages it used, with each page's last-updated date.
 - **Verify every cmdlet, flag and Graph property** against the reference before putting it in a script.
@@ -30,9 +30,14 @@ This skill bundles about **4,000 official Microsoft documents** (converted from 
 | **Azure governance** | Resource groups, ARM, locks, tags, management groups, Azure RBAC, Azure Policy, plus `az` CLI reference |
 | **AKS** | AKS documentation plus the full `az aks` CLI reference |
 | **Key Vault** | `az keyvault` CLI reference |
+| **Intune** | The whole Intune docs set (745 pages): enrollment, configuration, device security, compliance, apps, updates, EPM, Cloud PKI |
+| **Microsoft Defender XDR** | Defender portal, incidents, advanced hunting tables (354 pages), plus Defender for Endpoint and its API reference (574 pages) |
+| **Microsoft Sentinel** | Every Sentinel article (425 pages): connectors, analytics rules, automation, hunting, data lake |
 | **Permissions (all of the above)** | See below |
 
-**Not bundled yet:** Intune, Defender XDR, Sentinel, and Key Vault / Purview / Exchange admin center conceptual docs. Microsoft doesn't publish these in public repositories. For these the skill falls back to live Microsoft Learn pages and says so in the guide.
+Intune, Defender XDR and Sentinel come from Microsoft Learn through `scripts/fetch_learn.py`, because Microsoft doesn't publish them in public repositories.
+
+**Not bundled yet:** Key Vault / Purview / Exchange admin center conceptual docs. Microsoft doesn't publish these in public repositories. For these the skill falls back to live Microsoft Learn pages and says so in the guide.
 
 ## The permissions module
 
@@ -94,12 +99,12 @@ cd ~/.claude/skills/azure-sensei/scripts
 ./fetch_sources.sh                          # sparse-clones the official docs repos into /tmp/src
 python3 build_refs.py ../references         # converts docs into reference files and indexes
 python3 build_permissions.py ../references  # regenerates the permissions lookup tables
-python3 fetch_learn.py ../references        # Learn-only docsets (Purview DLP); run after build_refs.py
+python3 fetch_learn.py ../references        # Learn-only docsets (Purview DLP, Intune, Defender XDR, Sentinel; ~2,100 pages, about an hour); run after build_refs.py
 ```
 
 `fetch_learn.py` covers docs whose source repo isn't public. It reads `learn_pages.txt` and asks learn.microsoft.com for each page's Markdown source. Add a line there to pull in another docset (for example Intune or Sentinel). On Windows, run these from Git Bash; `fetch_sources.sh` disables Git Bash's path conversion and enables long paths itself.
 
-Set `MS_DOCS_SRC` to clone somewhere other than `/tmp/src`. The `references/intune`, `defender-xdr` and `sentinel` folders are for documentation you add yourself and aren't touched by the rebuild, so back them up first if you've filled them in.
+Set `MS_DOCS_SRC` to clone somewhere other than `/tmp/src`. `build_refs.py` doesn't touch `references/intune`, `defender-xdr` and `sentinel`: `fetch_learn.py` fills and refreshes them from Learn.
 
 ## Repository layout
 
