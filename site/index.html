@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Sensei: Microsoft cloud admin guides for Claude, grounded in official docs</title>
+<meta name="description" content="An Agent Skill for Claude that turns about 6,100 official Microsoft documents into implementation guides and least-privilege permission answers for Entra ID, Conditional Access, Intune, Defender XDR, Purview, Sentinel, Exchange Online and Azure.">
+<meta property="og:title" content="Azure Sensei">
+<meta property="og:description" content="Implementation guides and least-privilege permissions for Microsoft cloud admins, built on Microsoft's official documentation. An Agent Skill for Claude.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#"><img src="favicon.svg" alt="" width="28" height="28"> Azure Sensei</a>
+    <nav>
+      <a href="#covers">Coverage</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/ratevos/azure-sensei">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Agent Skill for Claude</p>
+      <h1>Your Microsoft tenant's sensei.</h1>
+      <p class="lede">Implementation guides and least-privilege permissions for Microsoft cloud admins, built on about <strong>6,100 official Microsoft documents</strong>. Portal steps, PowerShell, Microsoft Graph and Azure CLI side by side, with verification, rollback and a source citation for every step.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install in Claude Code</a>
+        <a class="btn" href="https://github.com/ratevos/azure-sensei/releases/latest/download/azure-sensei.skill">Download .skill file</a>
+      </div>
+      <p class="fine">Unofficial community project. Not affiliated with, endorsed by, or supported by Microsoft.</p>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2>Why it exists</h2>
+      <p class="section-lede">Admins lose hours to portal menus that moved, retired PowerShell modules, cmdlet parameters that don't exist, and permissions spread across half a dozen systems. General-purpose AI answers often sound right and are subtly out of date. Azure Sensei makes Claude:</p>
+      <div class="grid four">
+        <article class="card">
+          <h3>Answer from the docs</h3>
+          <p>Every guide cites the Microsoft Learn pages it used, with each page's last-updated date.</p>
+        </article>
+        <article class="card">
+          <h3>Verify every parameter</h3>
+          <p>Each cmdlet, flag and Graph property is checked against the reference before it goes into a script.</p>
+        </article>
+        <article class="card">
+          <h3>Check freshness</h3>
+          <p>Older or preview-feature docs are re-checked against the live Learn page when web access is available.</p>
+        </article>
+        <article class="card">
+          <h3>Roll out safely</h3>
+          <p>Conditional Access in report-only, DLP in simulation, break-glass exclusions, PIM-eligible roles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="covers">
+    <div class="wrap">
+      <h2>What it covers</h2>
+      <div class="grid three">
+        <article class="area"><h3>Conditional Access</h3><p>All Entra CA articles; Graph API for policies, named locations and authentication strengths.</p></article>
+        <article class="area"><h3>Microsoft Entra ID</h3><p>Authentication methods, PIM, ID Protection, Connect &amp; Cloud Sync, enterprise apps, roles, governance.</p></article>
+        <article class="area"><h3>Intune</h3><p>The whole Intune docs set (745 pages): enrollment, configuration, compliance, apps, updates, EPM, Cloud PKI.</p></article>
+        <article class="area"><h3>Defender XDR</h3><p>Portal, incidents, advanced hunting tables, plus Defender for Endpoint and its API reference.</p></article>
+        <article class="area"><h3>Microsoft Sentinel</h3><p>Every Sentinel article (425 pages): connectors, analytics rules, automation, hunting, data lake.</p></article>
+        <article class="area"><h3>Microsoft Purview</h3><p>Every Security &amp; Compliance cmdlet: DLP, sensitivity labels, retention, eDiscovery; endpoint DLP.</p></article>
+        <article class="area"><h3>Exchange Online</h3><p>Every Exchange Online PowerShell cmdlet, connection and app-only auth guides.</p></article>
+        <article class="area"><h3>Azure governance</h3><p>Resource groups, ARM, locks, tags, management groups, Azure RBAC, Azure Policy, and the <code>az</code> CLI.</p></article>
+        <article class="area"><h3>AKS &amp; Key Vault</h3><p>AKS documentation plus the full <code>az aks</code> and <code>az keyvault</code> CLI references.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="permissions" class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>The permissions module</h2>
+        <p class="section-lede">Ask <em>"what role do I need to…"</em>, <em>"which Graph scope for…"</em> or <em>"why am I getting 403?"</em> and it checks every layer the action touches, then gives you the commands to see what you currently hold.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>212</strong><span>Entra tasks mapped to their least-privileged role</span></li>
+        <li><strong>~3,900</strong><span>Graph APIs with least-privileged delegated and application scopes</span></li>
+        <li><strong>~500</strong><span>Azure RBAC built-in roles, including data-plane roles</span></li>
+        <li><strong>+</strong><span>Exchange Online, Security &amp; Compliance and Kubernetes RBAC on AKS</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Try asking</h2>
+      <ul class="prompts">
+        <li>Create a Conditional Access policy requiring phishing-resistant MFA for all admin roles. Roll it out safely.</li>
+        <li>Write a script that creates a DLP policy for Exchange, SharePoint and OneDrive detecting credit card numbers. Start in test mode.</li>
+        <li>Deploy an AKS cluster with Entra ID auth, Azure RBAC, an admin group, and local accounts disabled.</li>
+        <li>Our nightly app registration creates users and reads sign-in logs. Which Graph permissions should it get?</li>
+        <li>I'm Security Administrator and New-MgIdentityConditionalAccessPolicy returns 403. Why?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <h2>Install</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Claude Code <span class="tag">recommended</span></h3>
+          <p>Personal skill, available in every project:</p>
+          <div class="code"><code>git clone https://github.com/ratevos/azure-sensei.git ~/.claude/skills/azure-sensei</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
+          <p>On Windows, enable long paths so no reference file is skipped:</p>
+          <div class="code"><code>git clone -c core.longpaths=true https://github.com/ratevos/azure-sensei.git ~/.claude/skills/azure-sensei</code><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
+          <p class="muted">Read-only discovery runs freely; before changing anything it shows exactly what will change, in which tenant, and waits for your yes.</p>
+        </article>
+        <article class="card">
+          <h3>Claude Desktop &amp; claude.ai</h3>
+          <p>Download the skill file and add it under <strong>Skills</strong> in Claude's settings. Code execution must be enabled.</p>
+          <p><a class="btn primary" href="https://github.com/ratevos/azure-sensei/releases/latest/download/azure-sensei.skill">Download azure-sensei.skill</a></p>
+          <p class="muted">Here Claude writes the guides and scripts for you to run yourself; it can't execute commands against your tenant.</p>
+          <p><a href="https://github.com/ratevos/azure-sensei/releases">All releases and changelogs →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Before you run anything</h2>
+      <p>Guides are generated from Microsoft's documentation, but they're still guides. Review every script before running it, test in a non-production tenant when possible, and confirm that licensing and roles match your environment. You are responsible for changes made to your tenant.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Azure Sensei's own files are <a href="https://github.com/ratevos/azure-sensei/blob/main/LICENSE">MIT licensed</a>. Bundled reference content is derived from Microsoft documentation and remains under its original licenses; see <a href="https://github.com/ratevos/azure-sensei/blob/main/NOTICE.md">NOTICE.md</a>. Documentation content © Microsoft Corporation.</p>
+    <p>Unofficial community project, not affiliated with, endorsed by, or supported by Microsoft. Microsoft, Azure, Microsoft Entra, Intune, Microsoft Defender, Microsoft Purview, Microsoft Sentinel and Exchange are trademarks of the Microsoft group of companies.</p>
+    <p><a href="https://github.com/ratevos/azure-sensei">github.com/ratevos/azure-sensei</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
