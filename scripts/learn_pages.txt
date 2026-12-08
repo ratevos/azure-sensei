@@ -6,3 +6,11 @@
 purview | dlp               | https://learn.microsoft.com/en-us/purview/toc.json | ^(dlp-|endpoint-dlp-)
 # Purview device onboarding (Windows and macOS) — prerequisite for endpoint DLP
 purview | device-onboarding | https://learn.microsoft.com/en-us/purview/toc.json | ^device-onboarding-
+
+# Microsoft Intune: the whole Intune docs set (file names keep the TOC folder, e.g. device-security--overview.md)
+intune       | learn    | https://learn.microsoft.com/en-us/intune/toc.json | .
+# Microsoft Defender XDR (portal, incidents, advanced hunting) and Defender for Endpoint
+defender-xdr | xdr      | https://learn.microsoft.com/en-us/defender-xdr/toc.json | .
+defender-xdr | endpoint | https://learn.microsoft.com/en-us/defender-endpoint/toc.json | .
+# Microsoft Sentinel
+sentinel     | learn    | https://learn.microsoft.com/en-us/azure/sentinel/toc.json | .
