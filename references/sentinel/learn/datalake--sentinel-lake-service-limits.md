@@ -1,0 +1,109 @@
+# Microsoft Sentinel data lake service limits - Microsoft Security
+
+> Source: https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-lake-service-limits  
+> Microsoft doc last updated: unknown
+
+
+The following service parameters and limits apply to the Microsoft Sentinel data lake service.
+
+## Service parameters and limits for tables, data management, and ingestion
+
+Important
+
+If your organization uses Customer-Managed Keys (CMK) for data encryption, be aware that CMK isn't supported for data stored in the Microsoft Sentinel data lake. Sentinel workspaces applying CMK aren't accessible via data lake experiences.
+
+Any data ingested into the data lake, such as custom tables or transformed data is encrypted using Microsoft-managed keys.
+
+Onboarding to the Microsoft Sentinel data lake may not fully align with your organization's encryption policies or data protection standards.
+
+The following table lists the service parameters and limits for the Microsoft Sentinel data lake service related to table management, data ingestion, and retention. These limits include, but aren't limited to, Azure Resource Graph data, Microsoft 365 data, and data mirroring.
+
+| Category | Parameter/limit |
+| --- | --- |
+| Workspaces per tenant | 20 workspaces |
+| Lake Retention (Asset data) | 12 years |
+| Lake Retention (Aux) | 12 years |
+| Maximum size for field values (Log Analytics) | 32 KB (truncated above the limit) |
+| Table setup latency during onboarding | 90-120 minutes |
+| New table setup latency | 90-120 minutes |
+| Switching data between tiers latency | 90-120 minutes |
+
+For information on Log Analytics workspace ingestion limits, see [Log Analytics workspaces, data collection volume and retention](https://learn.microsoft.com/en-us/en-us/azure/azure-monitor/fundamentals/service-limits#logs-ingestion-api).
+
+## Service parameters and limits for VS Code Notebooks
+
+The following section lists the service parameters and limits for Microsoft Sentinel data lake when using VS Code Notebooks.
+
+| Category | Parameter/limit |
+| --- | --- |
+| Custom table in the analytics tier | Custom tables in analytics tier can't be deleted from a notebook; Use Log Analytics to delete these tables. For more information, see [Add or delete tables and columns in Azure Monitor Logs](https://learn.microsoft.com/en-us/en-us/azure/azure-monitor/logs/create-custom-table?tabs=azure-portal-1%2Cazure-portal-2%2Cazure-portal-3#delete-a-table) |
+| Gateway web socket timeout | 2 hours |
+| Interactive query timeout | 2 hours |
+| Interactive session inactivity timeout | 20 minutes |
+| Language | Python |
+| Graph query timeout | 7.5 minutes |
+| Notebook job timeout | 8 hours |
+| Max concurrent notebook jobs | 3, subsequent jobs are queued |
+| Max concurrent users on interactive querying | 8-10 on Large pool |
+| Session start-up time | Spark compute session takes about 5-6 minutes to start. You can view the status of the session at the bottom of your VS Code Notebook. |
+| Supported libraries | Only [Azure Synapse libraries 3.4](https://github.com/microsoft/synapse-spark-runtime/tree/main#readme) and the Microsoft Sentinel Provider library for abstracted functions are supported for querying the data lake. Pip installs or custom libraries aren't supported. |
+| VS Code UX limit to display records | 100,000 rows |
+
+## Service parameters and limits for KQL queries in the lake tier
+
+The following service parameters and limits apply when writing queries in the Microsoft Sentinel data lake.
+
+Note
+
+All limits in this table apply **per tenant**. There's no per-user limit. Interactive KQL queries and asynchronous KQL queries share the same rate-limit and concurrency counters.
+
+When either the rate limit or the concurrency limit is exceeded, the request is **rejected** and not queued. The concurrency counter decrements as soon as a running query finishes, and the rate-limit counter resets every minute.
+
+| Category | Parameter/limit |
+| --- | --- |
+| Rate limit per tenant | 30 queries per minute (combined interactive and async) |
+| Concurrency per tenant | 10 concurrent queries (combined interactive and async) |
+| Query result data | 64 MB. To override the default for a specific query, see [Query limits](https://learn.microsoft.com/en-us/en-us/azure/data-explorer/kusto/concepts/querylimits) in the Kusto Query Language reference. |
+| Query result rows | 500,000 rows. To override the default for a specific query, see [Query limits](https://learn.microsoft.com/en-us/en-us/azure/data-explorer/kusto/concepts/querylimits) in the Kusto Query Language reference. |
+| Query scope | Multiple workspaces |
+| Query timeout | 4 minutes |
+| Queryable time range | Up to 12 years, depending on data retention. |
+
+## Service parameters and limits for KQL jobs
+
+The following table lists the service parameters and limits for KQL jobs in the Microsoft Sentinel data lake.
+
+Note
+
+All limits in this table apply **per tenant**. There's no per-user limit. KQL jobs have their own concurrency quota and don't share counters with KQL queries.
+
+When the concurrent-job-execution limit is exceeded, the request is **rejected** and not queued. The counter decrements as soon as a running job finishes.
+
+| Category | Parameter/limit |
+| --- | --- |
+| Concurrent job execution per tenant | 5 |
+| Job query execution timeout | 1 hour |
+| Jobs per tenant (enabled jobs) | 100 |
+| Number of output tables per job | 1 |
+| Query scope | Multiple workspaces |
+| Query time range | Up to 12 years |
+
+## Service parameters and limits for KQL async queries
+
+The following table lists the service parameters and limits for KQL async queries in the Microsoft Sentinel data lake.
+
+Note
+
+All limits in this table apply **per tenant**. There's no per-user limit. Asynchronous KQL queries share the same rate-limit and concurrency counters as interactive KQL queries; KQL jobs have their own separate quota.
+
+When either the rate limit or the concurrency limit is exceeded, the request is **rejected** and not queued. The concurrency counter decrements as soon as a running query finishes, and the rate-limit counter resets every minute.
+
+| Category | Parameter/limit |
+| --- | --- |
+| Rate limit per tenant | 30 queries per minute (combined with interactive KQL queries) |
+| Concurrency per tenant | 10 concurrent queries (combined with interactive KQL queries) |
+| Async query execution timeout | 1 hour |
+| Cache duration | 24 hours |
+| Number of times users can fetch cached results | Unlimited |
+| Query scope | Multiple workspaces |
+| Query time range | Up to 12 years |

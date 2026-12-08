@@ -1,0 +1,91 @@
+# Get an Apple MDM Push Certificate for Intune - Microsoft Intune
+
+> Source: https://learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate  
+> Microsoft doc last updated: 2026-11-04
+
+
+Upload and renew your Apple MDM push certificates in Microsoft Intune. You need an Apple MDM Push certificate to manage iOS/iPadOS and macOS devices in Microsoft Intune. The certificate enables devices to enroll by using:
+
+- The Intune Company Portal app.
+- Apple bulk enrollment methods, such as Apple Business, Apple School Manager, and Apple Configurator.
+
+You must renew certificates annually. This article describes how to use Intune to create and renew an Apple MDM push certificate.
+
+## Requirements
+
+Use an [Intune-supported web browser](https://learn.microsoft.com/en-us/intune/fundamentals/ref-supported-platforms#intune-supported-web-browsers) to create and renew an Apple MDM push certificate.
+
+## Steps to get your certificate
+
+Access your Apple MDM push certificate settings in Microsoft Intune.
+
+1. Sign in to the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431).
+2. Go to **Devices**.
+3. Expand **Device onboarding**, and then select **Enrollment**.
+4. Select the **Apple** tab.
+5. Select **Apple MDM Push Certificate**. Your MDM push certificate settings open.
+
+### Step 1: Grant Microsoft permission to send user and device information to Apple
+
+Select **I agree** to give Microsoft permission to send data to Apple.
+
+
+
+### Step 2: Download the Intune certificate signing request required to create an Apple MDM push certificate
+
+Select **Download your CSR** to download and save the request file locally. Use this file to request a trust relationship certificate from the Apple Push Certificates Portal.
+
+### Step 3. Create an Apple MDM push certificate
+
+1. Select **Create your MDM push Certificate** to go to the [Apple Push Certificates Portal](https://identity.apple.com/).
+2. Sign in with your organization's Apple ID.
+3. Select **Create a Certificate**.
+4. Read and accept the terms and conditions.
+5. Select **Choose File** and then select the CSR file you downloaded in Intune.
+6. Select **Upload**.
+7. On the confirmation page, select **Download**. The certificate file (.pem) downloads to your device. Save this file for later.
+
+Note
+
+- The certificate is associated with the Apple ID used to create it. As a best practice, use a company email address as your Apple ID and ensure the mailbox is monitored by more than one person, such as by a distribution list. Avoid using a personal Apple ID.
+- If you later change the Apple ID associated with your certificate, sign in to the Apple Push Certificates Portal with your new Apple ID, redownload the certificate file, and upload it to Intune with your new Apple ID as described in [Step 4](https://learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate#step-4-enter-the-apple-id-used-to-create-your-apple-mdm-push-certificate) and [Step 5](https://learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate#step-5-browse-to-your-apple-mdm-push-certificate-to-upload) in this article.
+
+#### Managed Apple ID
+
+If you plan to federate your existing Microsoft Entra accounts with Apple to use Managed Apple ID, contact Apple to have the existing APNS certificate migrated to your new Managed Apple ID. For more information, see the Apple Support [user guide for Apple School Manager](https://support.apple.com/guide/apple-school-manager/apd6603d9206/web).
+
+### Step 4: Enter the Apple ID used to create your Apple MDM push certificate
+
+Return to the admin center and enter your Apple ID. This information is needed to remind you when you need to renew the certificate.
+
+### Step 5: Browse to your Apple MDM push certificate to upload
+
+1. Select the **Folder** icon.
+2. Select the certificate file (.pem) you downloaded in the Apple portal.
+3. Select **Upload** to finish configuring the MDM push certificate.
+
+## Renew Apple MDM push certificate
+
+The Apple MDM push certificate is valid for 365 days. You must renew it annually to maintain iOS/iPadOS and macOS device management. When the certificate expires, there's a 30-day grace period to renew it.
+
+Renew the MDM push certificate by using the same Apple account you used to create it.
+
+1. Sign in to the [Microsoft Intune admin center](https://go.microsoft.com/fwlink/?linkid=2109431).
+2. Go to **Devices**.
+3. Go to **Device onboarding** &gt; **Enrollment**.
+4. Select the **Apple** tab.
+5. Select **Apple MDM Push Certificate**. Your MDM push certificate settings open.
+6. Select **Download your CSR** to download and save the request file locally. Use the file to request a trust relationship certificate from the Apple Push Certificates Portal.
+7. Select **Create your MDM push Certificate** to go to the [Apple Push Certificates Portal](https://identity.apple.com/).
+8. In the Apple portal, find the certificate you want to renew and select **Renew**.
+9. Select **Choose File**. Choose the new CSR file you downloaded.
+10. In the provided field, enter a unique note about the certificate so that you can easily identify it later.
+
+    Tip
+
+    Each certificate has a unique UID. To find it, look for the subject ID, which shows the GUID portion of the UID, in the certificate details. You can also find this information on the enrolled iOS/iPadOS device. Go to **Settings** &gt; **General** &gt; **Device Management** &gt; **Management Profile** &gt; **More Details** &gt; **Management Profile**. The **Topic** value contains the unique GUID that you can match up to the certificate in the Apple Push Certificates portal.
+11. Select **Upload**.
+12. On the **Confirmation** screen, select **Download**.
+13. Return to the admin center and upload your certificate file.
+
+Renewal is complete when your Apple MDM push certificate status appears active in both the admin center and Apple Push Certificates portal.

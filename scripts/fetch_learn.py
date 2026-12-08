@@ -40,14 +40,14 @@ def toc_pages(toc_url, pattern):
     def walk(items):
         for it in items:
             h = (it.get("href") or "").split("#")[0].split("?")[0]
-            if h and not h.startswith(("/", "http", ".")) and re.search(pattern, h):
+            if h and not h.startswith(("/", "http", ".")) and not h.endswith("/") and re.search(pattern, h):  # skip folder landing pages
                 found.append(h[:-3] if h.endswith(".md") else h)
             walk(it.get("children", []))
     walk(data.get("items", []))
     return sorted(set(found))
 
 
-def convert(product, sub, page_url):
+def convert(product, sub, page_url, name=None):
     md = get(page_url, "text/markdown")
     fm, body = B.split_fm(md)
     title = str(fm.get("title") or posixpath.basename(page_url)).removesuffix(" | Microsoft Learn")
@@ -63,7 +63,7 @@ def convert(product, sub, page_url):
 
     body = B.clean(B.fix_links(body, url_of_rel))
     body = re.sub(r"\[\s*\]\([^)]*\)", "", body)  # empty links left by lightbox images
-    rel = f"{sub}/{posixpath.basename(page_url)}.md"
+    rel = f"{sub}/{name or posixpath.basename(page_url)}.md"  # name: TOC path flattened, avoids clashes like overview.md
     B.emit(product, rel, title, page_url, date, fm.get("description"), body)
     return rel
 
@@ -109,12 +109,12 @@ def main():
         owned[product].add(sub)
         if url.endswith("toc.json"):
             base = url.rsplit("/", 1)[0]
-            pages = [f"{base}/{p}" for p in toc_pages(url, pattern)]
+            pages = [(f"{base}/{p}", p.replace("/", "--")) for p in toc_pages(url, pattern)]
         else:
-            pages = [url]
-        for page in pages:
+            pages = [(url, None)]
+        for page, name in pages:
             try:
-                written[(product, sub)].add(convert(product, sub, page))
+                written[(product, sub)].add(convert(product, sub, page, name))
             except Exception as e:
                 failed.append((page, str(e)[:120]))
             time.sleep(0.3)  # be polite to Learn

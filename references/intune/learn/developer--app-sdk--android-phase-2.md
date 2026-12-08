@@ -1,0 +1,94 @@
+# Microsoft Intune App SDK for Android Developer Integration and Testing Guide - MSAL Prerequisite - Microsoft Intune
+
+> Source: https://learn.microsoft.com/en-us/intune/developer/app-sdk/android-phase-2  
+> Microsoft doc last updated: 2025-06-12
+
+
+The Microsoft Intune App SDK for Android lets you incorporate Intune app protection policies (also known as MAM policies) into your native Java/Kotlin Android app. An Intune-managed application is one that is integrated with the Intune App SDK. Intune administrators can easily deploy app protection policies to your Intune-managed app when Intune actively manages the app.
+
+Note
+
+This guide is divided into several distinct stages. Start by reviewing [Stage 1: Plan the Integration](https://learn.microsoft.com/en-us/intune/developer/app-sdk/android-phase-1).
+
+## Stage 2: The MSAL Prerequisite
+
+## Stage Goals
+
+- Register your application with Microsoft Entra ID.
+- Integrate MSAL into your Android application.
+- Verify that your application can obtain a token that grants access to protected resources.
+
+## Background
+
+The [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-overview) gives your application the ability to use the Microsoft Cloud by supporting [Microsoft Entra ID](https://azure.microsoft.com/services/active-directory/) and [Microsoft accounts](https://account.microsoft.com/).
+
+MSAL *isn't* specific to Intune. Intune has a dependency on Microsoft Entra ID; all Intune user accounts are Microsoft Entra accounts. **As a result, the vast majority of Android applications that integrate the Intune App SDK will need to integrate MSAL as a prerequisite.**
+
+This stage of the SDK guide overviews the MSAL integration process as it relates to Intune; **follow the linked MSAL guides in their entirety**.
+
+To simplify the Intune App SDK integration process, **Android app developers are strongly encouraged to fully integrate and test MSAL before downloading the Intune App SDK.** The Intune App SDK integration process *does* require code changes around MSAL token acquisition. It will be easier to test the Intune-specific token acquisition changes if you have already confirmed your app's original token acquisition implementation works as expected.
+
+To learn more about Microsoft Entra ID, see [What is Microsoft Entra ID?](https://learn.microsoft.com/en-us/en-us/azure/active-directory/fundamentals/active-directory-whatis)
+
+To learn more about MSAL, see the [MSAL Wiki](https://github.com/AzureAD/) and [list of MSAL libraries](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/reference-v2-libraries).
+
+## Register your Application with Microsoft Entra ID
+
+Before integrating MSAL into your Android application, all apps are required to register with the Microsoft identity platform. Follow the steps in [Quickstart: Register an app in the Microsoft identity platform - Microsoft identity platform](https://learn.microsoft.com/en-us/en-us/azure/active-directory/active-directory-app-registration). This generates a **Client ID** for your application.
+
+Next, follow the instructions to [give your app access to the Intune Mobile App Management service](https://learn.microsoft.com/en-us/intune/intune-service/developer/app-sdk-get-started#give-your-app-access-to-the-intune-mobile-app-management-service).
+
+## Configure Microsoft Authentication Library (MSAL)
+
+First, read the MSAL integration guidelines found in the [MSAL repository on GitHub](https://github.com/AzureAD/microsoft-authentication-library-for-android), specifically the section [using MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-android#using-msal).
+
+This guide describes how to:
+
+- Add MSAL as a dependency to your Android application.
+- Create an MSAL configuration file.
+- Configure your application's `AndroidManifest.xml`.
+- Add code to acquire a token.
+
+### Brokered Authentication
+
+Single sign-on (SSO) allows users to only enter their credentials once and have those credentials automatically work across applications. MSAL can enable SSO across your suite of apps; by using a broker application (either the Microsoft Authenticator or Microsoft Intune Company Portal), you can extend SSO across the entire device. Brokered authentication is also required for Conditional Access. See [Enable cross-app SSO on Android using MSAL](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-android-single-sign-on) for more details on brokered authentication.
+
+This guide assumes that you're enabling brokered authentication within your application(s) following the steps at the link above, especially [Generate a redirect URI for a broker](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-android-single-sign-on#generate-a-redirect-uri-for-a-broker) and [Configure MSAL to use a broker](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/brokered-auth#configure-msal-to-use-a-broker) for configuration and [Verify broker integration](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-android-single-sign-on#verify-broker-integration) for testing.
+
+**If you are not enabling brokered authentication in your application, pay extra attention to Intune-specific MSAL configuration**.
+
+### Intune-specific MSAL environment configuration
+
+By default, Intune will request tokens from the Microsoft Entra public environment. If your application requires a non-default environment, such as a Sovereign cloud, the following setting must be added to your application's `AndroidManifest.xml`. When set, the Microsoft Entra authority entered will issue the tokens for your application. This ensures Intune's authentication policy is properly enforced.
+
+```xml
+<meta-data
+    android:name="com.microsoft.intune.mam.aad.Authority"
+    android:value="https://AAD authority/" />
+```
+
+Caution
+
+**Most apps should not set the Authority parameter.** Additionally, applications that do not integrate MSAL **must not** include this property in the manifest.
+
+For more detail on non-Intune-specific MSAL configuration options, see [Android Microsoft Authentication Library configuration file](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-configuration).
+
+For more detail on Sovereign clouds, see [Use MSAL in a national cloud environment](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-national-cloud).
+
+## Exit Criteria
+
+- Have you integrated MSAL into your application?
+- Have you enabled broker authentication by generating a redirect URI and setting it in the MSAL configuration file?
+- Have you configured the Intune-specific MSAL settings in the `AndroidManifest.xml`?
+- Have you tested brokered authentication, confirmed that a work account is added to Android's Account Manager, and tested SSO with other Microsoft 365 apps?
+- If you implemented Conditional Access, have you tested both device-based CA and app-based CA to validate your CA implementation?
+
+## FAQ
+
+### What about ADAL?
+
+Microsoft's previous authentication library, [Azure Active Directory Authentication Library (ADAL)](https://learn.microsoft.com/en-us/en-us/azure/active-directory/azuread-dev/active-directory-authentication-libraries), is **deprecated**.
+
+If your application has already integrated ADAL, see [Update your applications to use Microsoft Authentication Library (MSAL)](https://techcommunity.microsoft.com/t5/azure-active-directory-identity/update-your-applications-to-use-microsoft-authentication-library/ba-p/1257363). To migrate your app from ADAL to MSAL, see [Migrate Android ADAL to MSAL](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/migrate-android-adal-msal) and [Differences between ADAL and MSAL](https://learn.microsoft.com/en-us/en-us/azure/active-directory/develop/msal-overview#differences-between-adal-and-msal).
+
+**It is recommended to migrate from ADAL to MSAL prior to integrating the Intune App SDK.**
