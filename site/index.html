@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Sensei: Microsoft cloud admin guides for Claude, grounded in official docs</title>
+<meta name="description" content="An Agent Skill for Claude that turns about 6,100 official Microsoft documents into implementation guides and least-privilege permission answers for Entra ID, Conditional Access, Intune, Defender XDR, Purview, Sentinel, Exchange Online and Azure.">
+<meta property="og:title" content="Azure Sensei">
+<meta property="og:description" content="Implementation guides and least-privilege permissions for Microsoft cloud admins, grounded in official Microsoft docs. An Agent Skill for Claude.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="26" height="26">Azure Sensei</a>
+    <nav aria-label="Sections">
+      <a href="#coverage">Coverage</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/ratevos/azure-sensei">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Agent Skill for Claude</p>
+        <h1>Microsoft admin answers you can <em>verify</em>.</h1>
+        <p class="lede">Implementation guides and least-privilege permissions, grounded in 6,100 official Microsoft docs and cited line by line.</p>
+        <div class="cta">
+          <a class="btn primary" href="#install">Install</a>
+          <a class="btn ghost" href="https://github.com/ratevos/azure-sensei">View on GitHub</a>
+        </div>
+      </div>
+
+      <figure class="term" aria-label="Example: Claude answering with Azure Sensei">
+        <figcaption class="term-bar">
+          <span>claude</span>
+          <button class="term-replay" type="button" hidden>Replay</button>
+        </figcaption>
+        <div class="term-body">
+          <p class="t-prompt"><span class="t-caret">&gt;</span> <span class="sr">Require phishing-resistant MFA for all admin roles. Roll it out safely.</span><span class="t-typed" aria-hidden="true" data-text="Require phishing-resistant MFA for all admin roles. Roll it out safely."></span></p>
+          <div class="t-out">
+            <p class="t-line t-dim">Searching references/conditional-access</p>
+            <p class="t-line"><span class="t-ok">read</span> policy-admin-phish-resistant-mfa.md <span class="t-dim">updated 03/24/2026</span></p>
+            <p class="t-line"><span class="t-ok">verified</span> parameters against conditionalaccessroot-post-policies.md</p>
+            <p class="t-line t-head">Permissions</p>
+            <p class="t-line t-kv"><span>Entra role</span>Conditional Access Administrator</p>
+            <p class="t-line t-kv"><span>Graph</span>Policy.Read.All, Policy.ReadWrite.ConditionalAccess</p>
+            <p class="t-line t-head">Before you start</p>
+            <p class="t-line t-warn">Register phishing-resistant methods for every admin first, or they get locked out.</p>
+            <pre class="t-line t-code">New-MgIdentityConditionalAccessPolicy -BodyParameter @{
+  displayName = "Admins: phishing-resistant MFA"
+  state       = "<b>enabledForReportingButNotEnforced</b>"
+  grantControls = @{
+    operator = "OR"
+    authenticationStrength = @{
+      id = "00000000-0000-0000-0000-000000000004"
+    }
+  }
+}</pre>
+            <p class="t-line t-src"><span class="t-dim">Source</span> learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="wrap">
+      <h2 class="reveal">Sounding right isn't the same as being right.</h2>
+      <p class="sub reveal">Same request, two answers. One will fail in your tenant, the other tells you where every line came from.</p>
+      <div class="vs">
+        <article class="vs-card vs-bad reveal">
+          <h3>Unchecked answer <span class="note">illustrative</span></h3>
+          <pre><code>New-MgIdentityConditionalAccessPolicy `
+  -State "<s>reportOnly</s>" ...</code></pre>
+          <ul>
+            <li>Invented state value, rejected by Graph</li>
+            <li>Says "use Global Administrator"</li>
+            <li>No source, no date</li>
+          </ul>
+        </article>
+        <article class="vs-card vs-good reveal">
+          <h3>Azure Sensei</h3>
+          <pre><code>state = "enabledForReportingButNotEnforced"</code></pre>
+          <ul>
+            <li>Every value checked against the Graph reference</li>
+            <li>Least privilege: Conditional Access Administrator</li>
+            <li>Cites the Learn page and its last-updated date</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="coverage" class="coverage">
+    <div class="wrap">
+      <h2 class="reveal">One skill, the whole Microsoft admin stack.</h2>
+      <div class="bento">
+        <article class="tile t-wide t-accent reveal">
+          <h3>Conditional Access</h3>
+          <p>Every Entra CA article, plus Graph for policies, named locations and authentication strengths.</p>
+        </article>
+        <article class="tile t-wide reveal">
+          <h3>Microsoft Entra ID</h3>
+          <p>Authentication methods, PIM, ID Protection, Connect and Cloud Sync, enterprise apps, roles.</p>
+        </article>
+        <article class="tile reveal">
+          <p class="big">745</p>
+          <h3>Intune pages</h3>
+          <p>Enrollment, compliance, apps, updates, EPM, Cloud PKI.</p>
+        </article>
+        <article class="tile reveal">
+          <p class="big">354</p>
+          <h3>Hunting tables</h3>
+          <p>Defender XDR, plus 574 Defender for Endpoint pages.</p>
+        </article>
+        <article class="tile t-wide t-tint reveal">
+          <p class="big">425</p>
+          <h3>Sentinel articles</h3>
+          <p>Connectors, analytics rules, automation, hunting and the data lake.</p>
+        </article>
+        <article class="tile reveal">
+          <h3>Purview</h3>
+          <p>Every Security &amp; Compliance cmdlet: DLP, labels, retention, eDiscovery.</p>
+        </article>
+        <article class="tile reveal">
+          <h3>Exchange Online</h3>
+          <p>Every cmdlet, connection and app-only auth guides.</p>
+        </article>
+        <article class="tile reveal">
+          <h3>Azure governance</h3>
+          <p>RBAC, Policy, management groups, locks, and the <code>az</code> CLI.</p>
+        </article>
+        <article class="tile reveal">
+          <h3>AKS &amp; Key Vault</h3>
+          <p>AKS docs and the full <code>az aks</code> and <code>az keyvault</code> references.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="permissions" class="perms">
+    <div class="wrap perms-grid">
+      <div class="reveal">
+        <h2>"Which role do I need?" answered across every layer.</h2>
+        <p class="sub">One task often needs an Entra role and a Graph scope and an Azure role. It checks them all, then gives you the commands to see what you hold.</p>
+        <dl class="stats">
+          <div><dt>212</dt><dd>Entra tasks mapped to their least-privileged role</dd></div>
+          <div><dt>~3,900</dt><dd>Graph APIs with least-privileged scopes</dd></div>
+          <div><dt>~500</dt><dd>Azure RBAC built-in roles, data plane included</dd></div>
+        </dl>
+      </div>
+      <div class="layers reveal" aria-label="Example: permission layers for creating a Conditional Access policy">
+        <p class="layers-q">Create a Conditional Access policy from a script</p>
+        <div class="layer"><span>Entra role</span><strong>Conditional Access Administrator</strong></div>
+        <div class="layer"><span>Graph, delegated</span><strong>Policy.Read.All + Policy.ReadWrite.ConditionalAccess</strong></div>
+        <div class="layer"><span>Check yours</span><code>Get-MgContext | Select -Expand Scopes</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prompts">
+    <div class="wrap">
+      <h2 class="reveal">Ask it like you'd ask a senior admin.</h2>
+    </div>
+    <ul class="rail" tabindex="0" aria-label="Example prompts">
+      <li>Create a Conditional Access policy requiring phishing-resistant MFA for all admin roles. Roll it out safely.</li>
+      <li>Write a script that creates a DLP policy for Exchange, SharePoint and OneDrive detecting credit card numbers. Start in test mode.</li>
+      <li>Deploy an AKS cluster with Entra ID auth, Azure RBAC, an admin group, and local accounts disabled.</li>
+      <li>Our nightly app registration creates users and reads sign-in logs. Which Graph permissions should it get?</li>
+      <li>I'm Security Administrator and New-MgIdentityConditionalAccessPolicy returns 403. Why?</li>
+    </ul>
+  </section>
+
+  <section id="install" class="install">
+    <div class="wrap install-grid">
+      <div class="reveal">
+        <h2>Install in a minute.</h2>
+        <p class="sub">In Claude Code it does read-only discovery freely, then shows exactly what will change, in which tenant, and waits for your yes.</p>
+      </div>
+      <div class="tabs reveal">
+        <div class="tablist" role="tablist" aria-label="Install options">
+          <button role="tab" id="tab-cc" aria-controls="panel-cc" aria-selected="true">Claude Code</button>
+          <button role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1">Windows</button>
+          <button role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">Claude apps</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-cc" aria-labelledby="tab-cc">
+          <p>Personal skill, available in every project:</p>
+          <div class="code"><code>git clone https://github.com/ratevos/azure-sensei.git ~/.claude/skills/azure-sensei</code><button class="copy" type="button">Copy</button></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+          <p>Enable long paths so no reference file is skipped:</p>
+          <div class="code"><code>git clone -c core.longpaths=true https://github.com/ratevos/azure-sensei.git ~/.claude/skills/azure-sensei</code><button class="copy" type="button">Copy</button></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
+          <p>For Claude Desktop and claude.ai: add the file under Skills in settings, with code execution on. Claude writes the scripts; you run them.</p>
+          <a class="btn primary" href="https://github.com/ratevos/azure-sensei/releases/latest/download/azure-sensei.skill">Download azure-sensei.skill</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong>Review every script before you run it.</strong> Guides come from Microsoft's documentation, but they're still guides. Test in a non-production tenant when you can, and check that licensing and roles match your environment.</p>
+    <p>Unofficial community project, not affiliated with, endorsed by, or supported by Microsoft. Microsoft, Azure, Microsoft Entra, Intune, Microsoft Defender, Microsoft Purview, Microsoft Sentinel and Exchange are trademarks of the Microsoft group of companies. Reference content is derived from Microsoft documentation under its original licenses (<a href="https://github.com/ratevos/azure-sensei/blob/main/NOTICE.md">NOTICE.md</a>); the project's own files are <a href="https://github.com/ratevos/azure-sensei/blob/main/LICENSE">MIT licensed</a>.</p>
+    <p><a href="https://github.com/ratevos/azure-sensei/releases">Releases</a> <a href="https://github.com/ratevos/azure-sensei">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
