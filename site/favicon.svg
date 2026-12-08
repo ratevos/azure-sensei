@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Azure Sensei</title>
+  <!-- Original mark: a peak-shaped "A" wearing a sensei's headband (hachimaki). -->
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.5" fill="#15171a" stroke="#3a3f46" stroke-width="1.5"/>
+  <path d="M15 51 32 12 49 51" fill="none" stroke="#eceef1" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 30.5h25.5v7.5H17z" fill="#e8692c"/>
+  <path d="M44.5 31 56 25.5l-2.5 7.5z" fill="#e8692c"/>
+  <path d="M44.5 36.5 55 41.5l-7.5 1z" fill="#c2511c"/>
+</svg>
